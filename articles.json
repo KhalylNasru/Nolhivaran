@@ -1,0 +1,148 @@
+{
+  "articles": [
+    {
+      "id": "a1",
+      "cat": 0,
+      "title": "ރާއްޖެއަށް މި އަހަރު ރެކޯޑު އަދަދެއްގެ ޒިޔާރަތްކުރުންތެރިން ވަޑައިގަތް",
+      "excerpt": "ޓޫރިޒަމް ވުޒާރާގެ އެންމެ ފަހުގެ ފިގަރުތަކުން ދައްކުވައިދެނީ، ދުނިޔޭގެ އެކި ޤައުމުތަކުން ވަޑައިގަންނަ ޒިޔާރަތްކުރުންތެރިންގެ އަދަދު ކުރީ އަހަރާ ބަލާއިރު އިތުރުވެފައިވާކަމެވެ.",
+      "body": "މި ޚަބަރަކީ އިތުރު މަޢުލޫމާތު ލިބެންވާއިރު އާކުރެވޭނެ ޚަބަރެކެވެ.\n\nމިހާތަނަށް ލިބިފައިވާ މަޢުލޫމާތުގެ މަތިން، މައްސަލައާ ގުޅުންހުރި ފަރާތްތަކުން ބުނެފައިވަނީ ބެލުން ކުރިއަށް ގެންދާކަމަށެވެ.",
+      "image": "",
+      "author": "އަޙްމަދު ނާޝިދު",
+      "date": "2026-12-09T18:30:00Z",
+      "lead": true,
+      "en": {
+        "title": "Maldives welcomes record number of tourist arrivals this year",
+        "excerpt": "The latest figures from the Tourism Ministry show visitor numbers from markets around the world are up compared with the same period last year, led by strong growth in Europe and Asia.",
+        "body": "This story will be updated as more information becomes available.\n\nBased on information available so far, the parties involved say they are continuing to review the matter."
+      }
+    },
+    {
+      "id": "a2",
+      "cat": 1,
+      "title": "ޤައުމީ ފުޓްބޯޅަ ޓީމުން ބައިނަލްއަޤުވާމީ މުބާރާތެއްގައި ކާމިޔާބީ ހާސިލްކޮށްފި",
+      "excerpt": "ކުޅިވަރު ވުޒާރާގެ ބުނުމުގައި ޓީމްގެ ތައްޔާރީތައް ކުރިއަށް ގެންދަނީ ރަނގަޅު ގޮތެއްގައެވެ.",
+      "body": "މި ޚަބަރަކީ އިތުރު މަޢުލޫމާތު ލިބެންވާއިރު އާކުރެވޭނެ ޚަބަރެކެވެ.",
+      "image": "",
+      "author": "ނޮޅިވަރަން ލައިވް",
+      "date": "2026-12-09T17:30:00Z",
+      "lead": false,
+      "en": {
+        "title": "National football team secures win in international tournament",
+        "excerpt": "The sports ministry says preparations are on track as the squad heads into the next qualifying round.",
+        "body": "This story will be updated as more information becomes available."
+      }
+    },
+    {
+      "id": "a3",
+      "cat": 2,
+      "title": "ގޭސް އަދި ތެލުގެ އަގުތައް ބަދަލުވާނެ ކަމަށް ވިޔަފާރި ދާއިރާއިން ބުނޭ",
+      "excerpt": "އިޤްތިޞާދީ ބަޔާނެއްގައި ބުނެފައިވަނީ ދެން އޮތް މަސްތަކުގައި އަގުތަކަށް ބަދަލު އައުމުގެ ޚިޔާލު ވާކަމަށެވެ.",
+      "body": "މި ޚަބަރަކީ އިތުރު މަޢުލޫމާތު ލިބެންވާއިރު އާކުރެވޭނެ ޚަބަރެކެވެ.",
+      "image": "",
+      "author": "ނޮޅިވަރަން ލައިވް",
+      "date": "2026-12-09T16:30:00Z",
+      "lead": false,
+      "en": {
+        "title": "Fuel and gas prices could shift in coming months, business sector says",
+        "excerpt": "An economic briefing points to likely adjustments in the months ahead as global markets move.",
+        "body": "This story will be updated as more information becomes available."
+      }
+    },
+    {
+      "id": "a4",
+      "cat": 4,
+      "title": "ކޮރަލް ރީފް ރައްކާތެރިކުރުމުގެ އާ މަސައްކަތެއް ފެށިއްޖެ",
+      "excerpt": "ސިޓީ ކައުންސިލުތަކުގެ ބައިވެރިކަމާއެކު ކުރިއަށް ގެންދާ މި ޕްރޮގްރާމްގައި ދަރިވަރުންވެސް ބައިވެރިވެއެވެ.",
+      "body": "މި ޚަބަރަކީ އިތުރު މަޢުލޫމާތު ލިބެންވާއިރު އާކުރެވޭނެ ޚަބަރެކެވެ.",
+      "image": "",
+      "author": "ނޮޅިވަރަން ލައިވް",
+      "date": "2026-12-09T14:30:00Z",
+      "lead": false,
+      "en": {
+        "title": "New coral reef protection effort gets under way",
+        "excerpt": "City councils and students are joining the programme, which aims to restore damaged reef sections.",
+        "body": "This story will be updated as more information becomes available."
+      }
+    },
+    {
+      "id": "a5",
+      "cat": 0,
+      "title": "ސްކޫލް ދަރިވަރުންނަށް އާ ރޭޑިއޯ ޕްރޮގްރާމެއް ފެށިއްޖެ",
+      "excerpt": "",
+      "body": "މި ޚަބަރަކީ އިތުރު މަޢުލޫމާތު ލިބެންވާއިރު އާކުރެވޭނެ ޚަބަރެކެވެ.",
+      "image": "",
+      "author": "ނޮޅިވަރަން ލައިވް",
+      "date": "2026-12-09T13:30:00Z",
+      "lead": false,
+      "en": {
+        "title": "New radio programme for school students launches",
+        "excerpt": "",
+        "body": "This story will be updated as more information becomes available."
+      }
+    },
+    {
+      "id": "a6",
+      "cat": 5,
+      "title": "ހުޅުމާލޭގައި އާ ސިއްހީ މަރުކަޒެއް ހުޅުވައިފި",
+      "excerpt": "",
+      "body": "މި ޚަބަރަކީ އިތުރު މަޢުލޫމާތު ލިބެންވާއިރު އާކުރެވޭނެ ޚަބަރެކެވެ.",
+      "image": "",
+      "author": "ނޮޅިވަރަން ލައިވް",
+      "date": "2026-12-09T12:30:00Z",
+      "lead": false,
+      "en": {
+        "title": "New health centre opens in Hulhumalé",
+        "excerpt": "",
+        "body": "This story will be updated as more information becomes available."
+      }
+    },
+    {
+      "id": "a7",
+      "cat": 0,
+      "title": "ފެރީ ދަތުރުތަކުގެ ޖަދުވަލު އާކުރެވިއްޖެ",
+      "excerpt": "",
+      "body": "މި ޚަބަރަކީ އިތުރު މަޢުލޫމާތު ލިބެންވާއިރު އާކުރެވޭނެ ޚަބަރެކެވެ.",
+      "image": "",
+      "author": "ނޮޅިވަރަން ލައިވް",
+      "date": "2026-12-09T10:30:00Z",
+      "lead": false,
+      "en": {
+        "title": "Ferry timetables updated across the atolls",
+        "excerpt": "",
+        "body": "This story will be updated as more information becomes available."
+      }
+    },
+    {
+      "id": "a8",
+      "cat": 3,
+      "title": "ފިލްމް ފެސްޓިވަލްގެ ބޭނުމަށް ރަޖިސްޓްރީ ފެށިއްޖެ",
+      "excerpt": "",
+      "body": "މި ޚަބަރަކީ އިތުރު މަޢުލޫމާތު ލިބެންވާއިރު އާކުރެވޭނެ ޚަބަރެކެވެ.",
+      "image": "",
+      "author": "ނޮޅިވަރަން ލައިވް",
+      "date": "2026-12-09T08:30:00Z",
+      "lead": false,
+      "en": {
+        "title": "Registration opens for film festival",
+        "excerpt": "",
+        "body": "This story will be updated as more information becomes available."
+      }
+    },
+    {
+      "id": "a9",
+      "cat": 2,
+      "title": "މަސްވެރިންގެ އާމްދަނީ ރަނގަޅުކުރުމަށް އާ ސްކީމެއް",
+      "excerpt": "",
+      "body": "މި ޚަބަރަކީ އިތުރު މަޢުލޫމާތު ލިބެންވާއިރު އާކުރެވޭނެ ޚަބަރެކެވެ.",
+      "image": "",
+      "author": "ނޮޅިވަރަން ލައިވް",
+      "date": "2026-12-09T06:30:00Z",
+      "lead": false,
+      "en": {
+        "title": "New scheme aims to boost fishermen’s incomes",
+        "excerpt": "",
+        "body": "This story will be updated as more information becomes available."
+      }
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Nolhivaran Live – Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thaana:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.mv/css2?family=MV+Vaadhoo:wght@400;700&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--surface:#f3f4f6;--text:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#d62839;--navy:#0f172a;--onnavy:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b0f17;--card:#121826;--surface:#1a2232;--text:#f3f4f6;--muted:#9ca3af;--line:#232b3a;--accent:#ff4d5e;--navy:#f3f4f6;--onnavy:#0b0f17}}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1rem}
+.muted{color:var(--muted)}
+.line{border-color:var(--line)}
+.inp{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:.6rem;padding:.6rem .8rem;margin-top:.3rem;outline:none;font-size:15px}
+.inp:focus{border-color:var(--accent)}
+.dv{direction:rtl;font-family:'MV Vaadhoo','Noto Sans Thaana','Faruma','MV Boli',system-ui,sans-serif;font-size:17px;line-height:1.9}
+.btn{border-radius:.6rem;padding:.55rem 1rem;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:.4rem;transition:opacity .15s}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.solid{background:var(--navy);color:var(--onnavy)}
+.btn.red{background:var(--accent);color:#fff}
+.btn.out{border:1.5px solid var(--line)}
+.btn.out:hover{background:var(--surface)}
+label.f{display:block;font-size:13px;font-weight:600}
+.row{display:flex;gap:.75rem;align-items:center;padding:.65rem;border-radius:.7rem;cursor:pointer;border:1px solid transparent}
+.row:hover{background:var(--surface)}
+.row.on{border-color:var(--accent);background:var(--surface)}
+.tag{font-size:11px;font-weight:600;padding:.1rem .5rem;border-radius:999px;background:var(--surface);color:var(--muted);white-space:nowrap}
+#toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);z-index:90;max-width:92vw}
+.toast{padding:.7rem 1rem;border-radius:.7rem;font-size:14px;font-weight:600;color:#fff;margin-top:.5rem;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast.ok{background:#15803d}.toast.err{background:#b91c1c}.toast.info{background:#0f172a}
+</style>
+</head>
+<body>
+
+<header class="border-b line" style="background:var(--card)">
+  <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 font-bold">
+      <span class="grid place-items-center w-8 h-8 rounded-lg text-white" style="background:var(--accent)"><i data-lucide="newspaper" class="w-4 h-4"></i></span>
+      Nolhivaran Live <span class="muted font-medium">· Admin</span>
+    </div>
+    <div class="flex items-center gap-2" id="topbar"></div>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 py-6">
+
+  <!-- Connect screen -->
+  <section id="connect" class="max-w-xl mx-auto card p-6">
+    <h1 class="text-xl font-bold">Connect to your GitHub repository</h1>
+    <p class="muted text-sm mt-1">Changes are saved by committing <code>articles.json</code> (and any uploaded images) to your repo. GitHub Pages then updates the live site within a minute or two.</p>
+    <div class="grid grid-cols-2 gap-3 mt-5">
+      <label class="f">GitHub username / org<input id="c_owner" class="inp" autocomplete="off" placeholder="your-username"></label>
+      <label class="f">Repository name<input id="c_repo" class="inp" autocomplete="off" placeholder="nolhivaran-live"></label>
+      <label class="f">Branch<input id="c_branch" class="inp" autocomplete="off" value="main"></label>
+      <label class="f">Access token<input id="c_token" type="password" class="inp" autocomplete="off" placeholder="github_pat_..."></label>
+    </div>
+    <details class="mt-4 text-sm">
+      <summary class="cursor-pointer font-semibold">How do I get a token?</summary>
+      <ol class="list-decimal ms-5 mt-2 space-y-1 muted">
+        <li>Open <a class="underline" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">GitHub → Settings → Fine-grained tokens → Generate new token</a>.</li>
+        <li><b>Repository access:</b> “Only select repositories” → choose this one repo.</li>
+        <li><b>Permissions → Repository → Contents:</b> “Read and write”.</li>
+        <li>Generate, copy the token and paste it above. Only someone with this token can publish changes.</li>
+      </ol>
+    </details>
+    <label class="flex items-center gap-2 text-sm mt-4"><input id="c_remember" type="checkbox" checked> Remember on this device (stored in this browser only)</label>
+    <div class="flex flex-wrap gap-2 mt-5">
+      <button id="btnConnect" class="btn solid"><i data-lucide="plug" class="w-4 h-4"></i> Connect</button>
+      <button id="btnOffline" class="btn out"><i data-lucide="file-down" class="w-4 h-4"></i> Work offline (download file)</button>
+    </div>
+    <p id="connErr" class="text-sm mt-3 hidden" style="color:var(--accent)"></p>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="dash" class="hidden">
+    <div class="grid lg:grid-cols-[360px_1fr] gap-6 items-start">
+      <aside class="card p-3 lg:sticky lg:top-4">
+        <div class="flex items-center gap-2 p-1">
+          <div class="relative flex-1"><i data-lucide="search" class="w-4 h-4 muted absolute top-1/2 -translate-y-1/2 start-3"></i><input id="filter" class="inp !mt-0 !ps-9" placeholder="Search stories"></div>
+          <button id="btnNew" class="btn red"><i data-lucide="plus" class="w-4 h-4"></i> New</button>
+        </div>
+        <div id="list" class="mt-2 max-h-[70vh] overflow-y-auto space-y-1"></div>
+      </aside>
+
+      <section class="card p-5" id="editor"></section>
+    </div>
+  </section>
+</main>
+
+<div id="toast"></div>
+
+<script>
+const CATS=['News · ޚަބަރު','Sports · ކުޅިވަރު','Business · ވިޔަފާރި','Entertainment · މުނިފޫހިފިލުވުން','Reports · ރިޕޯޓް','Lifestyle · ލައިފްސްޓައިލް','Video · ވީޑިއޯ'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS='nl_admin_cfg';
+
+let cfg={owner:'',repo:'',branch:'main',token:''};
+let mode=null;            // 'github' | 'offline'
+let data=[];              // articles
+let dirty=false;
+let pend={};              // pending image uploads {path:{b64,dataUrl}}
+let sel=null;             // selected article id (or 'new')
+let draft=null;
+let delArm=false;
+
+/* ---------- helpers ---------- */
+function toast(msg,kind='info',ms=4000){const d=document.createElement('div');d.className='toast '+kind;d.textContent=msg;$('toast').appendChild(d);setTimeout(()=>d.remove(),ms)}
+const enc=s=>{const b=new TextEncoder().encode(s);let bin='';b.forEach(x=>bin+=String.fromCharCode(x));return btoa(bin)};
+const dec=b=>{const bin=atob(b.replace(/\s/g,''));return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))};
+const toLocal=iso=>{const d=new Date(iso||Date.now());d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
+const imgSrc=p=>p?(pend[p]?pend[p].dataUrl:p):'';
+const newId=()=>'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const sortedData=()=>[...data].sort((a,b)=>new Date(b.date)-new Date(a.date));
+
+/* ---------- GitHub API ---------- */
+async function gh(method,path,body){
+  const url=`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}`+(method==='GET'?`?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`:'');
+  const r=await fetch(url,{method,headers:{'Authorization':'Bearer '+cfg.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify({...body,branch:cfg.branch}):undefined});
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}const err=new Error(m||('HTTP '+r.status));err.status=r.status;throw err}
+  return r.json();
+}
+function explain(e){
+  if(e.status===401)return 'GitHub rejected the token (401). Check it was copied fully and has not expired.';
+  if(e.status===403)return 'Access denied (403). The token needs “Contents: Read and write” on this repository.';
+  if(e.status===404)return 'Repository or branch not found (404). Check the username, repo name, branch and that the token can see this repo.';
+  if(e.status===409||e.status===422)return 'The file changed on GitHub while you were editing ('+e.status+'). Reload the page and try again.';
+  return e.message||'Network error';
+}
+
+/* ---------- connect ---------- */
+function guessRepo(){
+  const h=location.hostname,p=location.pathname.split('/').filter(Boolean);
+  if(h.endsWith('.github.io')){cfg.owner=h.replace('.github.io','');if(p[0]&&!/\.html?$/.test(p[0]))cfg.repo=p[0];else cfg.repo=cfg.repo||h}
+}
+try{Object.assign(cfg,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
+if(!cfg.owner)guessRepo();
+$('c_owner').value=cfg.owner||'';$('c_repo').value=cfg.repo||'';$('c_branch').value=cfg.branch||'main';$('c_token').value=cfg.token||'';
+
+function showErr(m){const e=$('connErr');e.textContent=m;e.classList.toggle('hidden',!m)}
+function parseArticles(txt){const j=JSON.parse(txt);return Array.isArray(j)?j:(j.articles||[])}
+
+$('btnConnect').onclick=async()=>{
+  cfg={owner:$('c_owner').value.trim(),repo:$('c_repo').value.trim(),branch:$('c_branch').value.trim()||'main',token:$('c_token').value.trim()};
+  if(!cfg.owner||!cfg.repo||!cfg.token){showErr('Fill in username, repository and token.');return}
+  showErr('');const b=$('btnConnect');b.disabled=true;
+  try{
+    let list=[];
+    try{const f=await gh('GET','articles.json');list=parseArticles(dec(f.content))}catch(e){if(e.status!==404)throw e}
+    data=list;mode='github';
+    try{if($('c_remember').checked)localStorage.setItem(LS,JSON.stringify(cfg));else localStorage.removeItem(LS)}catch(e){}
+    start();
+  }catch(e){showErr(explain(e))}finally{b.disabled=false}
+};
+$('btnOffline').onclick=async()=>{
+  try{const r=await fetch('articles.json?t='+Date.now());data=r.ok?parseArticles(await r.text()):[]}catch(e){data=[]}
+  mode='offline';start();
+};
+
+function start(){
+  $('connect').classList.add('hidden');$('dash').classList.remove('hidden');
+  sel=null;draft=null;dirty=false;pend={};
+  topbar();renderList();renderEditor();
+}
+
+/* ---------- top bar ---------- */
+function topbar(){
+  const n=dirty?'<span class="inline-block w-2 h-2 rounded-full" style="background:#f59e0b"></span>':'';
+  $('topbar').innerHTML=`<span class="tag hidden sm:inline-block">${mode==='github'?esc(cfg.owner+'/'+cfg.repo):'Offline mode'}</span>
+    <a href="index.html" target="_blank" class="btn out"><i data-lucide="external-link" class="w-4 h-4"></i><span class="hidden sm:inline">View site</span></a>
+    <button id="btnPub" class="btn red" ${dirty?'':'disabled'}>${n}<i data-lucide="${mode==='github'?'upload-cloud':'download'}" class="w-4 h-4"></i>${mode==='github'?'Publish changes':'Download articles.json'}</button>
+    <button id="btnOut" class="btn out" title="Disconnect"><i data-lucide="log-out" class="w-4 h-4"></i></button>`;
+  $('btnPub').onclick=publish;
+  $('btnOut').onclick=()=>{if(dirty&&!confirm('You have unpublished changes. Disconnect anyway?'))return;try{localStorage.removeItem(LS)}catch(e){}cfg.token='';$('c_token').value='';$('dash').classList.add('hidden');$('connect').classList.remove('hidden');$('topbar').innerHTML=''};
+  lucide.createIcons();
+}
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+
+/* ---------- list ---------- */
+$('filter').oninput=renderList;
+$('btnNew').onclick=()=>{sel='new';draft={id:newId(),cat:0,title:'',excerpt:'',body:'',image:'',author:'',date:new Date().toISOString(),lead:false,en:{title:'',excerpt:'',body:''}};delArm=false;renderList();renderEditor();$('f_title').focus()};
+function renderList(){
+  const q=$('filter').value.trim().toLowerCase();
+  const items=sortedData().filter(a=>!q||(a.title+' '+(a.en&&a.en.title||'')).toLowerCase().includes(q));
+  $('list').innerHTML=items.length?items.map(a=>`<div class="row ${sel===a.id?'on':''}" data-id="${esc(a.id)}">
+    <div class="w-14 h-14 rounded-lg overflow-hidden shrink-0" style="background:var(--surface)">${a.image?`<img src="${esc(imgSrc(a.image))}" class="w-full h-full object-cover" alt="" onerror="this.remove()">`:''}</div>
+    <div class="min-w-0 flex-1"><div class="dv truncate" style="line-height:1.6">${esc(a.title)||'<span class=muted>(untitled)</span>'}</div>
+    <div class="flex items-center gap-1.5 mt-0.5 flex-wrap"><span class="tag">${esc((CATS[a.cat]||'').split(' · ')[0])}</span>${a.lead?'<span class="tag" style="background:var(--accent);color:#fff">Lead</span>':''}<span class="text-xs muted">${new Date(a.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></div></div></div>`).join(''):`<p class="muted text-sm p-4 text-center">${data.length?'No matches':'No stories yet — click “New”.'}</p>`;
+  $('list').querySelectorAll('.row').forEach(r=>r.onclick=()=>{const a=data.find(x=>x.id===r.dataset.id);if(!a)return;sel=a.id;draft=JSON.parse(JSON.stringify(a));draft.en=draft.en||{title:'',excerpt:'',body:''};delArm=false;renderList();renderEditor()});
+}
+
+/* ---------- editor ---------- */
+function renderEditor(){
+  const ed=$('editor');
+  if(!draft){ed.innerHTML=`<div class="text-center py-16 muted"><i data-lucide="file-pen-line" class="w-10 h-10 mx-auto mb-3"></i><p>Select a story to edit, or click <b>New</b> to add one.</p><p class="text-xs mt-6">${data.length} stor${data.length===1?'y':'ies'} · changes are saved to the repo when you click <b>Publish changes</b>.</p></div>`;lucide.createIcons();return}
+  const isNew=sel==='new',d=draft;
+  ed.innerHTML=`
+  <div class="flex items-center justify-between gap-3 mb-4"><h2 class="text-lg font-bold">${isNew?'New story':'Edit story'}</h2>
+    ${isNew?'':`<button id="btnDel" class="btn out" style="color:var(--accent)"><i data-lucide="trash-2" class="w-4 h-4"></i><span id="delTxt">Delete</span></button>`}</div>
+  <div class="grid sm:grid-cols-2 gap-4">
+    <label class="f">Category<select id="f_cat" class="inp">${CATS.map((c,i)=>`<option value="${i}" ${d.cat===i?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+    <label class="f">Publish date &amp; time<input id="f_date" type="datetime-local" class="inp" value="${toLocal(d.date)}"></label>
+  </div>
+  <label class="f mt-4">Headline (Dhivehi) *<input id="f_title" class="inp dv" value="${esc(d.title)}"></label>
+  <label class="f mt-4">Short excerpt<textarea id="f_excerpt" rows="2" class="inp dv">${esc(d.excerpt)}</textarea></label>
+  <label class="f mt-4">Story text <span class="muted font-normal">(leave a blank line between paragraphs)</span><textarea id="f_body" rows="9" class="inp dv">${esc(d.body)}</textarea></label>
+  <div class="grid sm:grid-cols-2 gap-4 mt-4">
+    <label class="f">Author name<input id="f_author" class="inp dv" value="${esc(d.author)}"></label>
+    <label class="f flex items-center gap-2 sm:mt-6"><input id="f_lead" type="checkbox" ${d.lead?'checked':''}> Make this the lead story (big story in the centre)</label>
+  </div>
+
+  <div class="mt-5">
+    <div class="f">Image</div>
+    <div class="flex flex-wrap items-start gap-4 mt-2">
+      <div id="imgPrev" class="w-48 aspect-video rounded-xl overflow-hidden grid place-items-center muted text-xs" style="background:var(--surface)">${d.image?`<img src="${esc(imgSrc(d.image))}" class="w-full h-full object-cover" alt="">`:'No image'}</div>
+      <div class="flex-1 min-w-[220px] space-y-2">
+        <div class="flex flex-wrap gap-2">
+          <label class="btn out cursor-pointer ${mode==='github'?'':'opacity-50 pointer-events-none'}"><i data-lucide="image-up" class="w-4 h-4"></i> Upload image<input id="f_file" type="file" accept="image/*" class="hidden"></label>
+          <button id="btnRmImg" class="btn out" type="button" ${d.image?'':'disabled'}><i data-lucide="x" class="w-4 h-4"></i> Remove</button>
+        </div>
+        <label class="f">…or image URL<input id="f_img" class="inp" dir="ltr" placeholder="https://… or images/photo.jpg" value="${esc(pend[d.image]?'':d.image)}"></label>
+        ${mode==='github'?'<p class="text-xs muted">Uploads are resized (max 1280 px) and saved in the <code>images/</code> folder when you publish.</p>':'<p class="text-xs muted">Uploading needs a GitHub connection. In offline mode, paste an image URL or a path you uploaded yourself.</p>'}
+      </div>
+    </div>
+  </div>
+
+  <details class="mt-5 card p-4" ${(d.en&&(d.en.title||d.en.body))?'open':''}>
+    <summary class="cursor-pointer font-semibold text-sm">English version (optional — shown when visitors switch to English)</summary>
+    <label class="f mt-3">Headline<input id="e_title" class="inp" dir="ltr" value="${esc(d.en.title)}"></label>
+    <label class="f mt-3">Excerpt<textarea id="e_excerpt" rows="2" class="inp" dir="ltr">${esc(d.en.excerpt)}</textarea></label>
+    <label class="f mt-3">Story text<textarea id="e_body" rows="6" class="inp" dir="ltr">${esc(d.en.body)}</textarea></label>
+  </details>
+
+  <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t line">
+    <button id="btnSave" class="btn solid"><i data-lucide="check" class="w-4 h-4"></i> ${isNew?'Add story':'Save story'}</button>
+    <button id="btnCancel" class="btn out">Cancel</button>
+    <span class="text-xs muted self-center">Saving here only stages the change — click <b>Publish changes</b> at the top to put it on the live site.</span>
+  </div>`;
+  bindEditor();lucide.createIcons();
+}
+
+function bindEditor(){
+  $('f_img').oninput=e=>{draft.image=e.target.value.trim();setPrev()};
+  $('btnRmImg').onclick=()=>{draft.image='';$('f_img').value='';setPrev()};
+  $('f_file').onchange=async e=>{
+    const f=e.target.files[0];if(!f)return;
+    try{const r=await resizeImg(f);const path='images/'+draft.id+'-'+Date.now().toString(36)+'.jpg';pend[path]=r;draft.image=path;$('f_img').value='';setPrev();toast('Image ready — it will upload when you publish.','info')}
+    catch(err){toast('Could not read that image.','err')}
+    e.target.value='';
+  };
+  $('btnCancel').onclick=()=>{sel=null;draft=null;renderList();renderEditor()};
+  $('btnSave').onclick=saveDraft;
+  const del=$('btnDel');
+  if(del)del.onclick=()=>{
+    if(!delArm){delArm=true;$('delTxt').textContent='Click again to confirm';setTimeout(()=>{delArm=false;const t=$('delTxt');if(t)t.textContent='Delete'},4000);return}
+    data=data.filter(a=>a.id!==draft.id);dirty=true;sel=null;draft=null;delArm=false;topbar();renderList();renderEditor();toast('Story deleted (publish to apply).','info');
+  };
+}
+function setPrev(){const p=$('imgPrev');p.innerHTML=draft.image?`<img src="${esc(imgSrc(draft.image))}" class="w-full h-full object-cover" alt="" onerror="this.parentNode.textContent='Image not found'">`:'No image';$('btnRmImg').disabled=!draft.image}
+
+function saveDraft(){
+  const g=id=>$(id).value;
+  const title=g('f_title').trim();
+  if(!title){toast('Please enter a headline.','err');$('f_title').focus();return}
+  const a={id:draft.id,cat:+g('f_cat'),title,excerpt:g('f_excerpt').trim(),body:g('f_body').trim(),image:draft.image||'',author:g('f_author').trim(),
+    date:g('f_date')?new Date(g('f_date')).toISOString():new Date().toISOString(),lead:$('f_lead').checked,
+    en:{title:g('e_title').trim(),excerpt:g('e_excerpt').trim(),body:g('e_body').trim()}};
+  if(a.lead)data.forEach(x=>x.lead=false);
+  const i=data.findIndex(x=>x.id===a.id);
+  if(i>=0)data[i]=a;else data.push(a);
+  dirty=true;sel=a.id;draft=JSON.parse(JSON.stringify(a));
+  topbar();renderList();renderEditor();toast('Saved. Click “Publish changes” to make it live.','ok');
+}
+
+/* resize + compress image in the browser */
+function resizeImg(file){return new Promise((res,rej)=>{
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{const M=1280,s=Math.min(1,M/Math.max(img.width,img.height)),w=Math.round(img.width*s),h=Math.round(img.height*s);
+    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+    const dataUrl=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(url);res({dataUrl,b64:dataUrl.split(',')[1]})};
+  img.onerror=()=>{URL.revokeObjectURL(url);rej()};img.src=url})}
+
+/* ---------- publish ---------- */
+async function publish(){
+  if(!dirty)return;
+  const used=new Set(data.map(a=>a.image));
+  const json=JSON.stringify({articles:sortedData()},null,2)+'\n';
+  if(mode==='offline'){
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download='articles.json';a.click();
+    toast('Downloaded. Upload this file to your repo, replacing articles.json.','ok',7000);dirty=false;topbar();return;
+  }
+  const b=$('btnPub');b.disabled=true;b.lastChild.textContent=' Publishing…';
+  try{
+    for(const [path,img] of Object.entries(pend)){
+      if(img.done)continue;
+      if(!used.has(path)){delete pend[path];continue}
+      let sha;try{sha=(await gh('GET',path)).sha}catch(e){if(e.status!==404)throw e}
+      await gh('PUT',path,{message:'Add image '+path,content:img.b64,...(sha?{sha}:{})});
+      img.done=true;
+    }
+    let sha;try{sha=(await gh('GET','articles.json')).sha}catch(e){if(e.status!==404)throw e}
+    await gh('PUT','articles.json',{message:'Update articles',content:enc(json),...(sha?{sha}:{})});
+    // uploaded images are now real files in the repo (kept in memory only for instant previews)
+    dirty=false;topbar();renderList();if(draft)renderEditor();
+    toast('Published! The live site will update in about a minute.','ok',7000);
+  }catch(e){toast(explain(e),'err',8000);dirty=true;topbar()}
+}
+
+lucide.createIcons();
+</script>
+</body>
+</html>
